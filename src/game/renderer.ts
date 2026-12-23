@@ -17,7 +17,7 @@ function rng(seed: number){return()=>{seed=(seed*1664525+1013904223)>>>0;return 
 function rect(ctx: Ctx,x: number,y: number,w: number,h: number,col: string){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));}
 function glow(ctx: Ctx,x: number,y: number,r: number,col: string,a: number){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'#00000000');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.globalAlpha=1;}
 // Visitors missing from the journal breathe slowly (about 3s); steady with reduced motion.
-function beacon(ctx: Ctx,x: number,y: number,beat: number,reduced: boolean){const pulse=reduced?.6:.5+.5*Math.sin(beat);glow(ctx,x,y,32+pulse*12,'#fff1c8',.08+pulse*.4);}
+function beacon(ctx: Ctx,x: number,y: number,beat: number,reduced: boolean){const pulse=reduced?.6:.5+.5*Math.sin(beat);glow(ctx,x,y,34+pulse*14,'#fff1c8',.18+pulse*.48);}
 function poly(ctx: Ctx,points: Point[],color: string){ctx.fillStyle=color;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();}
 function star(ctx: Ctx,x: number,y: number,col: string,scale=1){rect(ctx,x,y-3*scale,scale,7*scale,col);rect(ctx,x-3*scale,y,7*scale,scale,col);rect(ctx,x-scale,y-scale,3*scale,3*scale,col);}
 
@@ -290,7 +290,6 @@ function draw(sky: Sky,t: number,flight: Flight | null,selected: number,burst: P
  if(flight){const q=Math.min(1,flight.elapsed/.42),ease=q*q*(3-2*q);const x=flight.x+(center-flight.x)*ease,y=flight.y+(245-flight.y)*ease;glow(c,x,y,65,palettes[flight.id-1][1],.3);moth(c,flight.id,x,y,phase,1.25+ease*1.3);}
  for(const p of burst){c.globalAlpha=Math.min(1,p.life);rect(c,p.x,p.y,2,2,'#ffdfaa');}c.globalAlpha=1;
  if(sky.visitFinished()){c.font='15px Georgia';c.fillStyle='#f3d9ac';c.fillText(sky.finished()?'All lamps are friends.':'Five moths, ten little wonders.',center,278);c.font='10px monospace';c.fillStyle='#cfb4e1';c.fillText('A NEW SKY AWAITS',center,298);}
- c.strokeStyle='#ad81be4a';c.strokeRect(4.5,4.5,width-9,height-9);
 }
 
   return {draw};

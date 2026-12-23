@@ -68,3 +68,12 @@ button:disabled{opacity:.55;cursor:default}
 .duo-caption{color:#cdb6d2;font-size:14px}.duo-note{color:#a990bd;font-size:11px}
 .duo-journal{border-top:1px solid var(--line);margin:12px 0;padding-top:12px}.duo-journal button{width:100%;color:#ffc7e6;min-height:44px;letter-spacing:.05em}
 .fact-panel h3{font:normal 22px/1.2 Georgia,serif;color:#f7d8bb;margin:5px 0 12px}.fact-panel[data-mode="computing"] h3{color:#c0ead8}
+/* The night seen through a window. SkyCanvas sets the ratio and places the sky inside
+   the pixel-art window layer, so both share one pixel grid. */
+.sky{--max-h:68dvh;position:relative;width:min(100%,var(--max-h)*var(--ratio));aspect-ratio:var(--ratio);margin:0 auto;padding:0;border:0;outline:0;background:none;box-shadow:none}
+.sky[data-layout="landscape"]{--max-h:calc(100dvh - 200px)}
+.sky canvas#world{position:absolute;max-height:none}
+.sky canvas#world:focus-visible{outline-offset:-5px}
+.sky .window{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.sky .casement{position:absolute;min-height:0;padding:0;border:0;background:none}
+@media(max-height:700px){.sky{--max-h:60dvh}.sky[data-layout="landscape"]{--max-h:calc(100dvh - 180px)}}
