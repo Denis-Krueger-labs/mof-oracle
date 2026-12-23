@@ -1,0 +1,1494 @@
+[
+  {
+    "name": "Angle Shades",
+    "latin": "Phlogophora meticulosa",
+    "shape": "noctuid",
+    "colors": [
+      "#534035",
+      "#b69a79",
+      "#dfc6a0",
+      "#7f6850"
+    ],
+    "pattern": "angle",
+    "ref": "https://butterfly-conservation.org/moths/angle-shades",
+    "id": 1,
+    "facts": {
+      "moth": {
+        "title": "Autumn leaf cosplay",
+        "text": "The Angle Shades rests with its wings folded along its body, looking like a withered autumn leaf. A very convincing bit of leaf cosplay.",
+        "sources": [
+          {
+            "label": "Butterfly Conservation",
+            "url": "https://butterfly-conservation.org/moths/angle-shades"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Domains you cannot accidentally own",
+        "text": "The domains example.com, example.net and example.org are reserved specifically for documentation, so example code and tutorials needn't point at someone's real domain.",
+        "sources": [
+          {
+            "label": "RFC 2606",
+            "url": "https://www.rfc-editor.org/rfc/rfc2606.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Luna moth",
+    "latin": "Actias luna",
+    "shape": "moon",
+    "colors": [
+      "#80785a",
+      "#b8dba4",
+      "#d0edb8",
+      "#bb8290"
+    ],
+    "pattern": "luna",
+    "ref": "https://www.extension.msstate.edu/newsletters/bugs-eye-view/2024/luna-moth-vol-10-no-12",
+    "id": 2,
+    "facts": {
+      "moth": {
+        "title": "Decoy tails",
+        "text": "Luna moths trail long hindwing tails. In an experiment, bats often struck the tail region instead of the moth's body, giving it a better chance to escape.",
+        "sources": [
+          {
+            "label": "PNAS study",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4352808/"
+          }
+        ]
+      },
+      "computing": {
+        "title": "A cryptographic proof of nothing",
+        "text": "DNSSEC can authenticate the claim that a DNS name or record type does not exist. It protects integrity and authenticity, not the confidentiality of your DNS queries.",
+        "sources": [
+          {
+            "label": "RFC 4033",
+            "url": "https://www.rfc-editor.org/info/rfc4033/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Grote’s tiger moth",
+    "latin": "Bertholdia trigona",
+    "shape": "hawk",
+    "colors": [
+      "#41363e",
+      "#795d66",
+      "#dbc691",
+      "#ef897b"
+    ],
+    "pattern": "bertholdia",
+    "ref": "https://www.bugguide.net/node/view/128223",
+    "id": 3,
+    "facts": {
+      "moth": {
+        "title": "A living sonar jammer",
+        "text": "In experiments with hunting bats, Bertholdia trigona produced bursts of ultrasound that disrupted their echolocation. The moth has essentially evolved electronic warfare without electronics.",
+        "sources": [
+          {
+            "label": "Science study",
+            "url": "https://digitalcommons.usf.edu/kip_articles/9658/"
+          }
+        ]
+      },
+      "computing": {
+        "title": "When RAM forgets a bit",
+        "text": "Rowhammer research showed that electrical disturbances in densely packed DRAM can flip bits outside the row being accessed. Memory isolation therefore depends on physical hardware behaviour too.",
+        "sources": [
+          {
+            "label": "USENIX Security research",
+            "url": "https://www.usenix.org/conference/usenixsecurity22/presentation/kogler-half-double"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Darwin’s hawkmoth",
+    "latin": "Xanthopan praedicta",
+    "shape": "hawk",
+    "colors": [
+      "#493a2e",
+      "#9c856f",
+      "#c9ac85",
+      "#d4a557"
+    ],
+    "pattern": "darwin",
+    "ref": "https://treatment.plazi.org/GgServer/xhtml/03df87ecffd88d52cc96c375a755ba4a",
+    "id": 4,
+    "facts": {
+      "moth": {
+        "title": "Darwin's predicted pollinator",
+        "text": "The enormous nectar spur of a Madagascan orchid led Darwin and Wallace to predict a long-tongued pollinator. A measured male Xanthopan praedicta had a 28 cm proboscis.",
+        "sources": [
+          {
+            "label": "Taxonomic research",
+            "url": "https://zenodo.org/records/5856168"
+          }
+        ]
+      },
+      "computing": {
+        "title": "A handshake without a memory reservation",
+        "text": "SYN cookies let a TCP server defer allocating connection state until a handshake completes. This can prevent a flood of incomplete connection requests from consuming its memory.",
+        "sources": [
+          {
+            "label": "RFC 4987",
+            "url": "https://www.rfc-editor.org/info/rfc4987/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Garden tiger",
+    "latin": "Arctia caja",
+    "shape": "tiger",
+    "colors": [
+      "#3f292b",
+      "#694038",
+      "#f5e6ca",
+      "#ee7050"
+    ],
+    "pattern": "garden",
+    "ref": "https://www.butterfly-conservation.org/moths/garden-tiger",
+    "id": 5,
+    "facts": {
+      "moth": {
+        "title": "Warning colours",
+        "text": "The Garden Tiger's brown-and-cream forewings hide its bright orange hindwings. Their blue-black spots, flashed when disturbed, warn predators that this might be an unpleasant snack.",
+        "sources": [
+          {
+            "label": "Butterfly Conservation",
+            "url": "https://www.butterfly-conservation.org/moths/garden-tiger"
+          },
+          {
+            "label": "Hampshire & Isle of Wight Wildlife Trust",
+            "url": "https://www.hiwwt.org.uk/node/7903"
+          }
+        ]
+      },
+      "computing": {
+        "title": "An actual bug",
+        "text": "In 1947 the Harvard Mark II team taped a real moth into the logbook. They were making a joke: the word ‘bug’ for a technical problem already existed.",
+        "sources": [
+          {
+            "label": "Smithsonian logbook",
+            "url": "https://www.si.edu/object/log-book-computer-bug:nmah_334663"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Rosy maple moth",
+    "latin": "Dryocampa rubicunda",
+    "shape": "saturn",
+    "colors": [
+      "#b76183",
+      "#f0c45f",
+      "#fff0aa",
+      "#f187b1"
+    ],
+    "pattern": "rosy",
+    "ref": "https://hgic.clemson.edu/factsheet/rosy-maple-moth-dryocampa-rubicunda/",
+    "id": 6,
+    "facts": {
+      "moth": {
+        "title": "Pastel moth, neon caterpillar",
+        "text": "Rosy Maple moths can be yellow and pink or nearly white. Their caterpillars are bright green with faded white stripes and black dots, a rather different outfit for life in maple trees.",
+        "sources": [
+          {
+            "label": "Clemson University",
+            "url": "https://hgic.clemson.edu/factsheet/rosy-maple-moth-dryocampa-rubicunda/"
+          }
+        ]
+      },
+      "computing": {
+        "title": "HTTP 418: I’m a teapot",
+        "text": "An April Fools’ coffee-pot protocol said a teapot should refuse a request to brew coffee with status 418. HTTP later reserved the code rather than assigning it another meaning.",
+        "sources": [
+          {
+            "label": "RFC 2324",
+            "url": "https://www.rfc-editor.org/rfc/rfc2324.html#section-2.3.2"
+          },
+          {
+            "label": "RFC 9110",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.19"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "White ermine",
+    "latin": "Spilosoma lubricipeda",
+    "shape": "tiger",
+    "colors": [
+      "#4a423d",
+      "#efeade",
+      "#fff6e9",
+      "#e6bc62"
+    ],
+    "pattern": "ermine",
+    "ref": "https://butterfly-conservation.org/moths/why-moths-matter/what-are-moths/moth-families",
+    "id": 7,
+    "facts": {
+      "moth": {
+        "title": "Fuzzy but hands off",
+        "text": "The White Ermine's creamy wings and dark spots resemble ermine fur. Its hairy caterpillars can irritate skin, so look rather than touch.",
+        "sources": [
+          {
+            "label": "Butterfly Conservation",
+            "url": "https://butterfly-conservation.org/moths/recording-moths/how-to-record-moths/welfare-health-and-safety"
+          },
+          {
+            "label": "Butterfly Conservation · families",
+            "url": "https://butterfly-conservation.org/moths/why-moths-matter/what-are-moths/moth-families"
+          }
+        ]
+      },
+      "computing": {
+        "title": "A compiler with opinions on manners",
+        "text": "C-INTERCAL can object if you say PLEASE too often or not often enough. Good manners, but in moderation.",
+        "sources": [
+          {
+            "label": "C-INTERCAL reference manual",
+            "url": "https://www.cs.uky.edu/~raphael/courses/CS655/intercal.pdf"
+          },
+          {
+            "label": "C-INTERCAL manual",
+            "url": "https://www.catb.org/esr/intercal/ick.htm"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "The Gothic",
+    "latin": "Naenia typica",
+    "shape": "noctuid",
+    "colors": [
+      "#302a2c",
+      "#625452",
+      "#e1cfb7",
+      "#9a8673"
+    ],
+    "pattern": "gothic",
+    "ref": "https://www.derbyshiremoths.org/2136-gothic-noctuidae-naenia-typica/",
+    "id": 8,
+    "facts": {
+      "moth": {
+        "title": "Cathedral windows",
+        "text": "The Gothic's rounded forewings combine dark marbling with fine pale veins and cross-lines, producing the tracery-like appearance behind its name. Unlike many moths, it is only occasionally attracted to light.",
+        "sources": [
+          {
+            "label": "Derbyshire Moths",
+            "url": "https://www.derbyshiremoths.org/2136-gothic-noctuidae-naenia-typica/"
+          }
+        ]
+      },
+      "computing": {
+        "title": "The pigeons took a detour",
+        "text": "Bergen Linux User Group really tried sending Internet packets by pigeon in 2001. Their pigeons joined a neighbor’s flock instead of flying straight home.",
+        "sources": [
+          {
+            "label": "Bergen Linux User Group",
+            "url": "https://blug.linux.no/rfc1149/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Domestic silkmoth",
+    "latin": "Bombyx mori",
+    "shape": "silk",
+    "colors": [
+      "#b0a093",
+      "#eee5d9",
+      "#fff8eb",
+      "#a8907d"
+    ],
+    "pattern": "silk",
+    "ref": "https://ucanr.edu/blog/bug-squad/article/silkworm-moths-draw-widespread-interest-bohart-museum-entomology-open-house",
+    "id": 9,
+    "facts": {
+      "moth": {
+        "title": "Six milligrams of love",
+        "text": "In the 1950s, scientists obtained just 6.4 milligrams of pure bombykol from around half a million silkmoths. It became the first insect pheromone whose molecular structure was identified.",
+        "sources": [
+          {
+            "label": "University of Bristol",
+            "url": "https://www.chemistry.bristol.ac.uk/motm/bombykol/bombykolh.htm"
+          }
+        ]
+      },
+      "computing": {
+        "title": "A file inside its own metadata",
+        "text": "With ext4's inline-data feature, sufficiently small file contents may fit inside the inode itself instead of requiring a separate data block. The divide between file metadata and file data is not always physical.",
+        "sources": [
+          {
+            "label": "Linux kernel documentation",
+            "url": "https://cdn.kernel.org/doc/html/latest/filesystems/ext4/inlinedata.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Elephant hawkmoth",
+    "latin": "Deilephila elpenor",
+    "shape": "hawk",
+    "colors": [
+      "#4a5042",
+      "#879266",
+      "#f2acc9",
+      "#c9678c"
+    ],
+    "pattern": "elephant",
+    "ref": "https://butterfly-conservation.org/news-and-blog/get-the-hots-for-hawk-moths",
+    "id": 10,
+    "facts": {
+      "moth": {
+        "title": "A caterpillar pretending to be a snake",
+        "text": "When threatened, an Elephant Hawk-moth caterpillar swells up its front end into the shape of a snake's head, complete with two huge black markings.",
+        "sources": [
+          {
+            "label": "Butterfly Conservation",
+            "url": "https://butterfly-conservation.org/news-and-blog/the-weird-and-wonderful-world-of-moths"
+          }
+        ]
+      },
+      "computing": {
+        "title": "The IPv6 pigeon upgrade",
+        "text": "An April Fools’ RFC updated pigeon networking for IPv6. Its advice for the larger minimum packet size? Use older pigeons.",
+        "sources": [
+          {
+            "label": "RFC 6214",
+            "url": "https://datatracker.ietf.org/doc/html/rfc6214#section-3.1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Hummingbird hawkmoth",
+    "latin": "Macroglossum stellatarum",
+    "shape": "hawk",
+    "colors": [
+      "#3a3436",
+      "#84776c",
+      "#c5b39a",
+      "#edaa4d"
+    ],
+    "pattern": "humming",
+    "ref": "https://butterfly-conservation.org/news-and-blog/get-the-hots-for-hawk-moths",
+    "id": 11,
+    "facts": {
+      "moth": {
+        "title": "A hummingbird in disguise",
+        "text": "The Hummingbird Hawk-moth is a daytime flier that can hover in front of flowers while sipping nectar through its long proboscis.",
+        "sources": [
+          {
+            "label": "Butterfly Conservation",
+            "url": "https://butterfly-conservation.org/news-and-blog/get-the-hots-for-hawk-moths"
+          }
+        ]
+      },
+      "computing": {
+        "title": "DNS doesn't care about your caps",
+        "text": "DNS treats uppercase and lowercase ASCII letters in names as equivalent, even though software can preserve their original case for display. Case folding is explicitly defined in RFC 4343.",
+        "sources": [
+          {
+            "label": "RFC 4343",
+            "url": "https://www.rfc-editor.org/info/rfc4343/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Atlas moth",
+    "latin": "Attacus atlas",
+    "shape": "atlas",
+    "colors": [
+      "#562b32",
+      "#bc6b42",
+      "#f4deaa",
+      "#d08f65"
+    ],
+    "pattern": "atlas",
+    "ref": "https://www.nhm.ac.uk/discover/spotlight-the-atlas-moth.html",
+    "id": 12,
+    "facts": {
+      "moth": {
+        "title": "No snacks as an adult",
+        "text": "An adult Atlas moth has no functional feeding mouthparts. It survives on energy stored during its caterpillar life, despite a wingspan that can reach 27 cm.",
+        "sources": [
+          {
+            "label": "Natural History Museum",
+            "url": "https://www.nhm.ac.uk/discover/spotlight-the-atlas-moth.html"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Salt is not seasoning",
+        "text": "Secure password storage normally hashes each password with a salt and a cost factor. The salt makes equal passwords produce different stored hashes, while the cost makes guessing more expensive.",
+        "sources": [
+          {
+            "label": "NIST SP 800-63B",
+            "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Magpie moth",
+    "latin": "Abraxas grossulariata",
+    "shape": "geom",
+    "colors": [
+      "#302b35",
+      "#f0e9d8",
+      "#fff7e6",
+      "#e7ad4e"
+    ],
+    "pattern": "magpie",
+    "ref": "https://butterfly-conservation.org/sites/default/files/2024-02/7._moths-id-guide_edit.pdf",
+    "id": 13,
+    "facts": {
+      "moth": {
+        "title": "A moth in genetics history",
+        "text": "Wing-pattern inheritance in the Magpie moth helped early scientists understand sex-linked traits. A 2018 study directly identified its W and Z sex chromosomes; females have WZ and males ZZ.",
+        "sources": [
+          {
+            "label": "Genetics research",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6027526/"
+          }
+        ]
+      },
+      "computing": {
+        "title": "A webcam for coffee",
+        "text": "Cambridge researchers pointed a camera at the Trojan Room coffee pot so they could check it from their desks. It started on the local network and later went on the web.",
+        "sources": [
+          {
+            "label": "Cambridge Computer Laboratory",
+            "url": "https://www.cl.cam.ac.uk/coffee/qsf/timeline.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Black witch",
+    "latin": "Ascalapha odorata",
+    "shape": "witch",
+    "colors": [
+      "#29232e",
+      "#5b4143",
+      "#a79389",
+      "#8f86ac"
+    ],
+    "pattern": "witch",
+    "ref": "https://www.colorado.edu/cumuseum/2020/10/28/black-witch-moth",
+    "id": 14,
+    "facts": {
+      "moth": {
+        "title": "A witch crossing the ocean",
+        "text": "Black Witch moths have been spotted flying over open water near oil rigs in the Gulf of Mexico and can reach distant islands. A nocturnal moth can be a surprisingly capable ocean traveller.",
+        "sources": [
+          {
+            "label": "University of Colorado Museum",
+            "url": "https://www.colorado.edu/cumuseum/2020/10/28/black-witch-moth"
+          }
+        ]
+      },
+      "computing": {
+        "title": "RFC: pigs can fly",
+        "text": "April Fools’ RFC 1925 lists a networking truth: with enough thrust, a pig can fly. That still doesn’t make it a sensible design.",
+        "sources": [
+          {
+            "label": "RFC 1925",
+            "url": "https://datatracker.ietf.org/doc/html/rfc1925"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Death’s-head hawkmoth",
+    "latin": "Acherontia atropos",
+    "shape": "hawk",
+    "colors": [
+      "#302b32",
+      "#645a56",
+      "#e8d0a5",
+      "#e5ad4e"
+    ],
+    "pattern": "death",
+    "ref": "https://doi.org/10.1007/s00114-015-1292-5",
+    "id": 15,
+    "facts": {
+      "moth": {
+        "title": "The skull that squeaks",
+        "text": "Disturbed Death's-head hawkmoths squeak by pumping air in and out of the pharynx, which sets a small flap vibrating. They are also unusual hawkmoths because adults take honey from bee colonies.",
+        "sources": [
+          {
+            "label": "Brehm et al. 2015",
+            "url": "https://doi.org/10.1007/s00114-015-1292-5"
+          },
+          {
+            "label": "Moritz et al. 1991",
+            "url": "https://doi.org/10.1007/BF01136209"
+          }
+        ]
+      },
+      "computing": {
+        "title": "The first things to disappear",
+        "text": "RFC 3227, an early digital forensics guideline, advises collecting evidence in volatility order and recording how far the system time deviates from UTC. Even the clock is evidence.",
+        "sources": [
+          {
+            "label": "RFC 3227",
+            "url": "https://www.rfc-editor.org/info/rfc3227/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Common clothes moth",
+    "latin": "Tineola bisselliella",
+    "shape": "micro",
+    "colors": [
+      "#8b6d47",
+      "#cfad72",
+      "#efcf99",
+      "#ad7950"
+    ],
+    "pattern": "clothes",
+    "ref": "https://butterfly-conservation.org/moths/why-moths-matter/occasionally-troublesome-moths",
+    "id": 16,
+    "facts": {
+      "moth": {
+        "title": "Wrong suspect",
+        "text": "The holes in your wool sweater are made by clothes moth caterpillars, not their adult parents. The larvae feed on natural fibres and leave silken traces.",
+        "sources": [
+          {
+            "label": "Natural History Museum",
+            "url": "https://www.nhm.ac.uk/take-part/identify-nature/common-insect-pest-species-in-homes/clothes-moths-identification-guide.html"
+          }
+        ]
+      },
+      "computing": {
+        "title": "A credential that knows the website",
+        "text": "WebAuthn authenticators bind credentials to a relying party's domain. This is why a digitally signed passkey response issued for the real site doesn't simply work on an impostor website.",
+        "sources": [
+          {
+            "label": "W3C WebAuthn specification",
+            "url": "https://www.w3.org/TR/webauthn-3/"
+          },
+          {
+            "label": "NIST SP 800-63B",
+            "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Emperor moth",
+    "latin": "Saturnia pavonia",
+    "shape": "saturn",
+    "colors": [
+      "#4e3538",
+      "#957565",
+      "#e9c8a9",
+      "#e4a95c"
+    ],
+    "pattern": "emperor",
+    "ref": "https://www.nhm.ac.uk/discover/how-to-make-a-moth-headdress.html",
+    "id": 17,
+    "facts": {
+      "moth": {
+        "title": "Feathery chemical detectors",
+        "text": "Male Emperor moths have broad comb-like antennae used to detect chemical signals from potential mates. Those tiny feathers are part of an impressive sensory system.",
+        "sources": [
+          {
+            "label": "North York Moors National Park",
+            "url": "https://www.northyorkmoors.org.uk/wildlife-and-habitats/invertebrates/emperor-moth"
+          },
+          {
+            "label": "Natural History Museum",
+            "url": "https://www.nhm.ac.uk/discover/how-to-make-a-moth-headdress.html"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Why TCP says hello three times",
+        "text": "The TCP handshake synchronises the initial sequence numbers of both endpoints and confirms that both have received the other's number. This helps distinguish a new connection from delayed segments of an old one.",
+        "sources": [
+          {
+            "label": "RFC 9293",
+            "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Madagascan sunset moth",
+    "latin": "Chrysiridia rhipheus",
+    "shape": "swallow",
+    "colors": [
+      "#232334",
+      "#30b293",
+      "#69e3bf",
+      "#e9a356"
+    ],
+    "pattern": "sunset",
+    "ref": "https://wellcomecollection.org/works/vs89huau",
+    "id": 18,
+    "facts": {
+      "moth": {
+        "title": "Rainbow without rainbow dye",
+        "text": "The Madagascan Sunset moth looks iridescent because light reflects from microscopic structures in its wing scales. Changing the viewing angle changes the colours.",
+        "sources": [
+          {
+            "label": "Wellcome Collection",
+            "url": "https://wellcomecollection.org/works/vs89huau"
+          }
+        ]
+      },
+      "computing": {
+        "title": "A connection with no fixed address",
+        "text": "QUIC connection IDs let the transport connection survive address changes, such as a phone switching from Wi-Fi to cellular data, instead of identifying it solely by IP address and port.",
+        "sources": [
+          {
+            "label": "RFC 9000",
+            "url": "https://www.rfc-editor.org/info/rfc9000/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Peppered moth",
+    "latin": "Biston betularia",
+    "shape": "geom",
+    "colors": [
+      "#403d42",
+      "#c8c0bc",
+      "#eee9de",
+      "#8c8686"
+    ],
+    "pattern": "pepper",
+    "ref": "https://butterfly-conservation.org/moths/peppered-moth",
+    "id": 19,
+    "facts": {
+      "moth": {
+        "title": "An industrial evolution experiment",
+        "text": "In polluted Britain, dark forms of the Peppered moth became more common in areas with soot-darkened trees. Their camouflage advantage later declined as air quality improved.",
+        "sources": [
+          {
+            "label": "Butterfly Conservation",
+            "url": "https://butterfly-conservation.org/moths/why-moths-matter/amazing-moths/peppered-moth-and-natural-selection"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Who is allowed to announce a route?",
+        "text": "RPKI route origin authorisations let a network check whether the originating autonomous system is authorised for an IP prefix. Origin validation is useful, but it does not authenticate every hop along a BGP path.",
+        "sources": [
+          {
+            "label": "RFC 6811",
+            "url": "https://www.rfc-editor.org/info/rfc6811/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Bogong moth",
+    "latin": "Agrotis infusa",
+    "shape": "noctuid",
+    "colors": [
+      "#3e3234",
+      "#786353",
+      "#b3a08a",
+      "#67504b"
+    ],
+    "pattern": "bogong",
+    "ref": "https://australian.museum/learn/animals/insects/bogong-moth/",
+    "id": 20,
+    "facts": {
+      "moth": {
+        "title": "An actual stellar compass",
+        "text": "In 2025, researchers placed migrating Bogong moths in a flight simulator under projected star patterns with Earth's magnetic field cancelled. They oriented in their seasonally appropriate direction using the stars alone.",
+        "sources": [
+          {
+            "label": "Nature study",
+            "url": "https://www.nature.com/articles/s41586-025-09135-3"
+          },
+          {
+            "label": "Lund University record",
+            "url": "https://lup.lub.lu.se/record/003f3cbf-b321-42d9-a7df-3b9d8db42378"
+          }
+        ]
+      },
+      "computing": {
+        "title": "The clock's other millennium bug",
+        "text": "The seconds field in the ordinary NTP wire timestamp is 32 bits and wraps in 2036. NTP calls each of those cycles an era, but the timestamp doesn't say which era it belongs to, so software has to work that out from elsewhere. Time itself carries on.",
+        "sources": [
+          {
+            "label": "RFC 5905",
+            "url": "https://www.rfc-editor.org/info/rfc5905/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Eyed hawkmoth",
+    "latin": "Smerinthus ocellata",
+    "shape": "hawk",
+    "colors": [
+      "#4d383d",
+      "#a38373",
+      "#ddb9a1",
+      "#d98d9e"
+    ],
+    "pattern": "eyed",
+    "ref": "https://butterfly-conservation.org/moths/eyed-hawk-moth",
+    "id": 21,
+    "facts": {
+      "moth": {
+        "title": "A rocking scare display",
+        "text": "When startled, an Eyed Hawkmoth reveals its vividly marked hindwings and can rock its body back and forth while keeping the eyespots exposed. It is an active threat display, not just a painted pattern.",
+        "sources": [
+          {
+            "label": "Newcastle University research thesis",
+            "url": "https://theses.ncl.ac.uk/jspui/bitstream/10443/4564/1/Holmes%20G%202019.pdf#page=22"
+          }
+        ]
+      },
+      "computing": {
+        "title": "A root certificate that promises its successor",
+        "text": "RFC 8649 defines an X.509 root certificate extension that includes a hash of the next root public key. An already-trusted root can commit to key material that will be used in a future rollover.",
+        "sources": [
+          {
+            "label": "RFC 8649",
+            "url": "https://www.rfc-editor.org/info/rfc8649/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Silver Y",
+    "latin": "Autographa gamma",
+    "shape": "noctuid",
+    "colors": [
+      "#41353e",
+      "#857268",
+      "#f5e9d8",
+      "#a79a88"
+    ],
+    "pattern": "silvery",
+    "ref": "https://butterfly-conservation.org/moths/silver-y",
+    "id": 22,
+    "facts": {
+      "moth": {
+        "title": "The wind-routing algorithm",
+        "text": "Entomological radar revealed that migrating Silver Y moths select high-altitude winds moving in useful directions and compensate for sideways drift. They don't simply go wherever the wind takes them.",
+        "sources": [
+          {
+            "label": "Rothamsted Research",
+            "url": "https://repository.rothamsted.ac.uk/id/eprint/15813"
+          },
+          {
+            "label": "Current Biology study",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18394893/"
+          }
+        ]
+      },
+      "computing": {
+        "title": "A file without a filename",
+        "text": "Linux supports temporary files that begin as unnamed inodes. The data is accessible through its file descriptor even before a directory entry exists, and the inode is reclaimed when the last reference closes unless it has been linked.",
+        "sources": [
+          {
+            "label": "Linux manual",
+            "url": "https://man7.org/linux/man-pages/man2/open.2.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Vampire moth",
+    "latin": "Calyptra thalictri",
+    "shape": "leaf",
+    "colors": [
+      "#4b3835",
+      "#a28b64",
+      "#cfc09e",
+      "#866447"
+    ],
+    "pattern": "vampire",
+    "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12112091/",
+    "id": 23,
+    "facts": {
+      "moth": {
+        "title": "A vegetarian vampire",
+        "text": "In several Calyptra moth species, males can occasionally pierce mammalian skin and feed on blood. This behaviour evolved in a group whose mouthparts were already adapted for piercing fruit. For this species, a taxonomic revision notes it has only been seen under experimental or semi-experimental conditions.",
+        "sources": [
+          {
+            "label": "Purdue University thesis",
+            "url": "https://docs.lib.purdue.edu/open_access_theses/897/"
+          },
+          {
+            "label": "Calyptra revision",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12112091/"
+          }
+        ]
+      },
+      "computing": {
+        "title": "A tiny ID that says too much",
+        "text": "RFC 9414 traces how the security and privacy side of 'temporary' protocol IDs often got overlooked. One example: for an IPv6 source, NTP's reference ID is the first four octets of an MD5 hash of the address, which can leak information about whom a server syncs with.",
+        "sources": [
+          {
+            "label": "RFC 9414",
+            "url": "https://www.rfc-editor.org/rfc/rfc9414.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Yucca moth",
+    "latin": "Tegeticula yuccasella",
+    "shape": "micro",
+    "colors": [
+      "#a4a0a0",
+      "#e8e4dd",
+      "#fff9ee",
+      "#b4a9a4"
+    ],
+    "pattern": "yucca",
+    "ref": "https://tolweb.org/Tegeticula_yuccasella",
+    "id": 24,
+    "facts": {
+      "moth": {
+        "title": "Terraforming with pollen",
+        "text": "Female Yucca moths actively carry pollen between flowers using specialised mouthparts, then lay eggs in the flowers. Their developing larvae feed on some of the seeds the pollination makes possible.",
+        "sources": [
+          {
+            "label": "Canadian species assessment",
+            "url": "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/yucca-moth-2002.html"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Safe addresses for your write-ups",
+        "text": "192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24 are IPv4 ranges specifically reserved for documentation. They help avoid publishing examples that reference someone else's routable address.",
+        "sources": [
+          {
+            "label": "RFC 5737",
+            "url": "https://www.rfc-editor.org/info/rfc5737/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Cinnabar moth",
+    "latin": "Tyria jacobaeae",
+    "shape": "burnet",
+    "colors": [
+      "#282931",
+      "#48434e",
+      "#e85864",
+      "#db344e"
+    ],
+    "pattern": "cinnabar",
+    "ref": "https://butterfly-conservation.org/news-and-blog/spot-the-difference-identifying-common-day-flying-moths",
+    "id": 25,
+    "facts": {
+      "moth": {
+        "title": "A toxic lunch",
+        "text": "Cinnabar caterpillars feed on ragwort and get toxins from it that make them bad to eat. The adult's bold red-and-black colours tell predators to leave it alone.",
+        "sources": [
+          {
+            "label": "Butterfly Conservation",
+            "url": "https://butterfly-conservation.org/news-and-blog/cool-cats-meet-the-amazing-moth-caterpillars"
+          }
+        ]
+      },
+      "computing": {
+        "title": "The wooden mouse",
+        "text": "The first Engelbart computer mouse prototype, built by Bill English in 1964, had a wooden shell and two metal wheels rather than a ball or optical sensor.",
+        "sources": [
+          {
+            "label": "Computer History Museum",
+            "url": "https://computerhistory.org/sri-mouse-mn052024/"
+          },
+          {
+            "label": "IEEE milestone (ETHW)",
+            "url": "https://ethw.org/Milestones:SRI_Computer_Mouse"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Six-spot burnet",
+    "latin": "Zygaena filipendulae",
+    "shape": "burnet",
+    "colors": [
+      "#212d39",
+      "#3d5260",
+      "#f05b65",
+      "#d83a4f"
+    ],
+    "pattern": "burnet",
+    "ref": "https://butterfly-conservation.org/news-and-blog/spot-the-difference-identifying-common-day-flying-moths",
+    "id": 26,
+    "facts": {
+      "moth": {
+        "title": "Six spots, chemical warning",
+        "text": "Six-spot Burnet moths have six red marks on each forewing. They contain cyanogenic compounds and use those bright spots as a warning to hungry predators.",
+        "sources": [
+          {
+            "label": "Natural History Museum",
+            "url": "https://nhm.ac.uk/discover/toxic-talents-cyanide-moths.html"
+          },
+          {
+            "label": "Butterfly Conservation",
+            "url": "https://butterfly-conservation.org/sites/default/files/scotlands-burnet-and-forester-moths.pdf"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Fifty disks for 3.75 MB",
+        "text": "IBM's first commercial hard drive in 1956 used fifty disks, each two feet wide. Its five million six-bit characters amount to about 3.75 megabytes.",
+        "sources": [
+          {
+            "label": "Computer History Museum",
+            "url": "https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Polyphemus moth",
+    "latin": "Antheraea polyphemus",
+    "shape": "saturn",
+    "colors": [
+      "#523d43",
+      "#ba8e64",
+      "#ead4aa",
+      "#957d9f"
+    ],
+    "pattern": "polyphemus",
+    "ref": "https://entomology.mgcafe.uky.edu/ef701",
+    "id": 27,
+    "facts": {
+      "moth": {
+        "title": "Windows inside the eyes",
+        "text": "A Polyphemus moth has small window-like spots in each wing. On the hindwings, those spots are surrounded by dark pigment, creating much larger eye-like markings.",
+        "sources": [
+          {
+            "label": "University of Kentucky",
+            "url": "https://entomology.mgcafe.uky.edu/ef701"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Software you could weave",
+        "text": "The Apollo guidance computer stored much of its fixed software in core rope memory: bits were physically encoded by routing wires through or around magnetic cores.",
+        "sources": [
+          {
+            "label": "NASA oral history",
+            "url": "https://www.nasa.gov/wp-content/uploads/2025/07/garmanjr-3-27-01.pdf"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Io moth",
+    "latin": "Automeris io",
+    "shape": "saturn",
+    "colors": [
+      "#694d3f",
+      "#ecc557",
+      "#f6e5a0",
+      "#ab7760"
+    ],
+    "pattern": "io",
+    "ref": "https://entomology.mgcafe.uky.edu/ef701",
+    "id": 28,
+    "facts": {
+      "moth": {
+        "title": "A caterpillar procession",
+        "text": "Young Io moth caterpillars can move in lines, keeping their heads in contact with the rear of the caterpillar ahead. Mature caterpillars tend to become solitary and carry defensive stinging spines.",
+        "sources": [
+          {
+            "label": "University of Michigan Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Automeris_io/"
+          }
+        ]
+      },
+      "computing": {
+        "title": "The tipsy virtual mouse",
+        "text": "One experimental program on MIT's TX-0 computer simulated a mouse navigating a maze and getting progressively drunker after finding martinis. Early computing was wonderfully strange.",
+        "sources": [
+          {
+            "label": "Computer History Museum",
+            "url": "https://www.computerhistory.org/timeline/1956/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Oleander hawkmoth",
+    "latin": "Daphnis nerii",
+    "shape": "hawk",
+    "colors": [
+      "#354a42",
+      "#70865c",
+      "#c0cfa0",
+      "#cc9b9e"
+    ],
+    "pattern": "oleander",
+    "ref": "https://www.habitas.org/moths/species.php?item=6073",
+    "id": 29,
+    "facts": {
+      "moth": {
+        "title": "A green patchwork map",
+        "text": "The Oleander Hawkmoth's forewings are an olive-green patchwork with small pink and white blotches and a pale streak near each tip. Its greyish-green hindwings carry a pale wavy line.",
+        "sources": [
+          {
+            "label": "National Museums NI",
+            "url": "https://www.habitas.org/moths/species.php?item=6073"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Please mark your evil packets",
+        "text": "April Fools' RFC 3514 proposes a single IPv4 flag that would indicate whether a packet has malicious intent. If only security engineering were that easy.",
+        "sources": [
+          {
+            "label": "RFC 3514",
+            "url": "https://www.rfc-editor.org/rfc/rfc3514.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Spanish moon moth",
+    "latin": "Actias isabellae",
+    "shape": "moon",
+    "colors": [
+      "#86594d",
+      "#a6c88c",
+      "#d4e5ac",
+      "#b98266"
+    ],
+    "pattern": "spanish",
+    "ref": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/publicaciones/GRAELLSIAISABELAE_tcm30-194909.pdf",
+    "id": 30,
+    "facts": {
+      "moth": {
+        "title": "A moon moth of pine forests",
+        "text": "The Spanish Moon moth has green wings outlined by rusty-brown veins. Its Iberian populations are closely connected to pine forests, where its caterpillars feed on pine needles.",
+        "sources": [
+          {
+            "label": "Templado & Alvarez (Spanish plant health bulletin)",
+            "url": "https://www.mapa.gob.es/ministerio/pags/Biblioteca/Revistas/pdf_plagas%2FBSVP-01-01-083-088.pdf"
+          },
+          {
+            "label": "Spanish Environment Ministry",
+            "url": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/publicaciones/GRAELLSIAISABELAE_tcm30-194909.pdf"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Packets with feelings",
+        "text": "April Fools' RFC 5841 proposes a TCP option that carries a packet's mood as an ASCII emoticon, including happy, confused, angry and sneaky.",
+        "sources": [
+          {
+            "label": "RFC 5841",
+            "url": "https://www.rfc-editor.org/rfc/rfc5841.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Cecropia moth",
+    "latin": "Hyalophora cecropia",
+    "shape": "atlas",
+    "colors": [
+      "#4a353d",
+      "#8b7778",
+      "#f4ded1",
+      "#bd6760"
+    ],
+    "pattern": "cecropia",
+    "ref": "https://entomology.mgcafe.uky.edu/ef701",
+    "id": 31,
+    "facts": {
+      "moth": {
+        "title": "A biological silk odometer",
+        "text": "Cecropia caterpillars construct layered cocoons. Experiments interrupting spinning suggest that they track how much silk has passed through the spinneret, resuming their complex building program where they left off.",
+        "sources": [
+          {
+            "label": "PLOS ONE study",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32074121/"
+          }
+        ]
+      },
+      "computing": {
+        "title": "IP over waving flags",
+        "text": "April Fools' RFC 4824 specifies how to transmit Internet packets by holding and waving semaphore flags. Your network interface is now a person with two flags.",
+        "sources": [
+          {
+            "label": "RFC 4824",
+            "url": "https://www.rfc-editor.org/info/rfc4824/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Giant leopard moth",
+    "latin": "Hypercompe scribonia",
+    "shape": "tiger",
+    "colors": [
+      "#29323d",
+      "#eae5e3",
+      "#fff8ee",
+      "#526678"
+    ],
+    "pattern": "leopard",
+    "ref": "https://ask.ifas.ufl.edu/publication/in1043",
+    "id": 32,
+    "facts": {
+      "moth": {
+        "title": "A secret metallic abdomen",
+        "text": "Under its white, black-ringed wings, the Giant Leopard moth hides a shimmering blue-black abdomen with orange marks. When disturbed it can expose those colours and release bitter yellow fluid from thoracic glands.",
+        "sources": [
+          {
+            "label": "University of Florida",
+            "url": "https://ask.ifas.ufl.edu/publication/in1043"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Hide-and-seek as a protocol",
+        "text": "April Fools' RFC 6593 proposes service undiscovery: network services play hide-and-seek instead of advertising where they are. Not exactly the usual DNS philosophy.",
+        "sources": [
+          {
+            "label": "RFC 6593",
+            "url": "https://www.rfc-editor.org/rfc/rfc6593.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Madagascan comet moth",
+    "latin": "Argema mittrei",
+    "shape": "comet",
+    "colors": [
+      "#a65b45",
+      "#eab44e",
+      "#ffe3a2",
+      "#b9654a"
+    ],
+    "pattern": "comet",
+    "ref": "https://www.nhm.ac.uk/discover/spotlight-madagascan-moon-moth.html",
+    "id": 33,
+    "facts": {
+      "moth": {
+        "title": "Silk that guides light",
+        "text": "The Madagascan Comet moth makes reflective silk containing microscopic air channels. Research showed unusual light scattering and waveguiding properties in those fibres, inspiring artificial optical and cooling materials.",
+        "sources": [
+          {
+            "label": "Light: Science & Applications research",
+            "url": "https://www.nature.com/articles/s41377-018-0033-x"
+          }
+        ]
+      },
+      "computing": {
+        "title": "When a computer whispers its secrets",
+        "text": "Research presented at CRYPTO 2014 demonstrated that the acoustic noise of electronic components could reveal RSA secret-key information in a historical cryptographic implementation. Even perfect-looking mathematical algorithms need physical side-channel defences.",
+        "sources": [
+          {
+            "label": "CRYPTO 2014 research",
+            "url": "https://cs-people.bu.edu/tromer/acoustic/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Greater wax moth",
+    "latin": "Galleria mellonella",
+    "shape": "micro",
+    "colors": [
+      "#4a3f3a",
+      "#978676",
+      "#d8c7a8",
+      "#6e5d52"
+    ],
+    "pattern": "wax",
+    "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3730633",
+    "id": 34,
+    "facts": {
+      "moth": {
+        "title": "Ears beyond the bats",
+        "text": "Laboratory measurements showed this small moth's ears responding to ultrasound approaching 300 kHz. Humans top out around 20 kHz.",
+        "sources": [
+          {
+            "label": "Biology Letters study",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3730633"
+          }
+        ]
+      },
+      "computing": {
+        "title": "A bank pays the hackers",
+        "text": "In 1984 the Chaos Computer Club used the Hamburger Sparkasse's Btx credentials to call the club's own paid page overnight, making the security problem very public.",
+        "sources": [
+          {
+            "label": "heise online",
+            "url": "https://heise.de/-10040281"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Bella moth",
+    "latin": "Utetheisa ornatrix",
+    "shape": "tiger",
+    "colors": [
+      "#3b2a35",
+      "#e98f86",
+      "#fff0e4",
+      "#d9566b"
+    ],
+    "pattern": "bella",
+    "ref": "https://news.cornell.edu/node/278800",
+    "id": 35,
+    "facts": {
+      "moth": {
+        "title": "Too bitter for the web",
+        "text": "Bella moth caterpillars take up pyrrolizidine alkaloids from their food plants. Orb-weaving spiders may cut a chemically defended adult out of the web and let it go.",
+        "sources": [
+          {
+            "label": "Cornell University",
+            "url": "https://news.cornell.edu/node/278800"
+          }
+        ]
+      },
+      "computing": {
+        "title": "144 windows, one screen",
+        "text": "For its 20th anniversary in 2001, the Chaos Computer Club turned the Haus des Lehrers in Berlin into a giant low-resolution display: Project Blinkenlights.",
+        "sources": [
+          {
+            "label": "media.ccc.de",
+            "url": "https://media.ccc.de/v/camp2023-57001-project_blinkenlights"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Jumping bean moth",
+    "latin": "Cydia saltitans",
+    "shape": "micro",
+    "colors": [
+      "#4b3326",
+      "#a8784e",
+      "#e6c58f",
+      "#7d5236"
+    ],
+    "pattern": "bean",
+    "ref": "https://www.eurekalert.org/news-releases/1060591",
+    "id": 36,
+    "facts": {
+      "moth": {
+        "title": "A bean with a pilot",
+        "text": "A Mexican jumping bean is a seedpod with this moth's larva inside. Its jerks move the pod, which can help it get away from dangerous heat.",
+        "sources": [
+          {
+            "label": "Binghamton University",
+            "url": "https://www.eurekalert.org/news-releases/1060591"
+          }
+        ]
+      },
+      "computing": {
+        "title": "A fingerprint is not a secret",
+        "text": "In 2013 the CCC reported bypassing Apple's Touch ID with a fake finger made from a fingerprint photographed on glass.",
+        "sources": [
+          {
+            "label": "CCC",
+            "url": "https://www.ccc.de/en/updates/2013/ccc-breaks-apple-touchid"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Sloth moth",
+    "latin": "Cryptoses choloepi",
+    "shape": "noctuid",
+    "colors": [
+      "#3d3a2c",
+      "#8c8a63",
+      "#cfd3a0",
+      "#5f7a4a"
+    ],
+    "pattern": "sloth",
+    "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3906947",
+    "id": 37,
+    "facts": {
+      "moth": {
+        "title": "Home is a sloth",
+        "text": "Sloth moths live in sloth fur and lay their eggs in the sloth's dung when it climbs down. Researchers linked more moths to more nitrogen and algae in the fur.",
+        "sources": [
+          {
+            "label": "Proceedings B study",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3906947"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Verify the vote pipeline",
+        "text": "In 2017 CCC researchers reported serious flaws in PC-Wahl, software used to tabulate German election results, including a compromisable update mechanism.",
+        "sources": [
+          {
+            "label": "CCC",
+            "url": "https://ccc.de/en/updates/2017/pc-wahl"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Arctic woolly bear moth",
+    "latin": "Gynaephora groenlandica",
+    "shape": "tiger",
+    "colors": [
+      "#3a2b22",
+      "#a9713f",
+      "#e9b872",
+      "#6b4a32"
+    ],
+    "pattern": "arctic",
+    "ref": "https://atlas.uarctic.org/news/2016/6/featured-arthropod-gynaephora-groenlandica-hubner-1819/",
+    "id": 38,
+    "facts": {
+      "moth": {
+        "title": "Years on ice",
+        "text": "This High Arctic caterpillar spends much of each year frozen and dormant. Its development can stretch over about seven years before it becomes a moth.",
+        "sources": [
+          {
+            "label": "UArctic",
+            "url": "https://atlas.uarctic.org/news/2016/6/featured-arthropod-gynaephora-groenlandica-hubner-1819/"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Wiretap, plus extras",
+        "text": "In 2011 the CCC analysed German government malware and reported remote-control and code-upload functions going well beyond intercepting internet telephony.",
+        "sources": [
+          {
+            "label": "CCC",
+            "url": "https://ccc.de/en/updates/2011/staatstrojaner"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Snake-mimic hawkmoth",
+    "latin": "Hemeroplanes triptolemus",
+    "shape": "hawk",
+    "colors": [
+      "#2f3324",
+      "#778a4e",
+      "#d9d28a",
+      "#b5643c"
+    ],
+    "pattern": "viper",
+    "ref": "https://www.biographic.com/snake-fake/",
+    "id": 39,
+    "facts": {
+      "moth": {
+        "title": "Snek, but not",
+        "text": "This plump caterpillar has no defensive body parts. Instead, it masquerades as a deadly viper.",
+        "sources": [
+          {
+            "label": "bioGraphic",
+            "url": "https://www.biographic.com/snake-fake/"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Public data, private data",
+        "text": "The CCC's hacker ethics build on principles described by Steven Levy and add two of the club's own, including: make public data available, protect private data.",
+        "sources": [
+          {
+            "label": "CCC",
+            "url": "https://www.ccc.de/hackerethics"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Tear-drinking moth",
+    "latin": "Hemiceratoides hieroglyphica",
+    "shape": "noctuid",
+    "colors": [
+      "#332b3f",
+      "#77688a",
+      "#cbbbd8",
+      "#7fb6c9"
+    ],
+    "pattern": "tear",
+    "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2375961",
+    "id": 40,
+    "facts": {
+      "moth": {
+        "title": "Midnight refreshments",
+        "text": "In Madagascar, researchers observed this moth sliding its barbed proboscis under the closed eyelids of sleeping birds to drink their tears.",
+        "sources": [
+          {
+            "label": "Biology Letters study",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2375961"
+          }
+        ]
+      },
+      "computing": {
+        "title": "Cloning a SIM",
+        "text": "In 1998 Chaos Computer Club members cloned a GSM SIM card and placed a call with the copy that appeared to come from the genuine card.",
+        "sources": [
+          {
+            "label": "Roskilde University",
+            "url": "https://forskning.ruc.dk/da/publications/a-political-and-technological-anatomy-of-a-mobile-phone-crack/"
+          }
+        ]
+      }
+    }
+  }
+]

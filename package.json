@@ -1,0 +1,35 @@
+{
+  "name": "mof-oracle-night-sky",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A cosy pixel-art moth collecting game with 80 sourced biology and IT facts.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/build-404.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --pretty false",
+    "test": "vitest run",
+    "test:404": "node scripts/verify-404.mjs"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.2",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
