@@ -16,6 +16,8 @@ const palettes=SPECIES.map(s=>s.colors);
 function rng(seed: number){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
 function rect(ctx: Ctx,x: number,y: number,w: number,h: number,col: string){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));}
 function glow(ctx: Ctx,x: number,y: number,r: number,col: string,a: number){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'#00000000');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.globalAlpha=1;}
+// Visitors missing from the journal breathe slowly (about 3s); steady with reduced motion.
+function beacon(ctx: Ctx,x: number,y: number,beat: number,reduced: boolean){const pulse=reduced?.6:.5+.5*Math.sin(beat);glow(ctx,x,y,32+pulse*12,'#fff1c8',.08+pulse*.4);}
 function poly(ctx: Ctx,points: Point[],color: string){ctx.fillStyle=color;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();}
 function star(ctx: Ctx,x: number,y: number,col: string,scale=1){rect(ctx,x,y-3*scale,scale,7*scale,col);rect(ctx,x-3*scale,y,7*scale,scale,col);rect(ctx,x-scale,y-scale,3*scale,3*scale,col);}
 
@@ -266,6 +268,7 @@ function draw(sky: Sky,t: number,flight: Flight | null,selected: number,burst: P
  c.font=(wide?'11px':'9px')+' monospace';c.textAlign='center';c.fillStyle='#b49ac7';c.fillText(sky.finished()?'✧ THE MOTH CONSTELLATION ✧':'· THE MOTH CONSTELLATION ·',center,177);
  const active=sky.active();active.forEach((id,index)=>{if(flight?.id===id)return;const p=sky.position(id,phase,layout),x=Math.round(p.x),y=Math.round(p.y),tier=tierOf(id);
  glow(c,x,y,37,tier.color,tier.name==='Legendary'?.68:tier.name==='Ultra rare'?.47:tier.name==='Rare'?.34:.17);
+ if(!sky.found.has(id))beacon(c,x,y,phase*2+id,reduced);
  for(let i=0;i<3;i++){const a=phase*.8+i*2.1+id;rect(c,x+Math.cos(a)*23,y+Math.sin(a)*19,1,1,palettes[id-1][3]);}
  moth(c,id,x,y,phase,(['atlas','witch','comet'].includes(SPECIES[id-1].shape)?1.05:1.2)*(wide?1.18:1));
  if(document.activeElement===canvas&&selected===index){c.strokeStyle='#e7c7a466';c.strokeRect(x-layout.hitRadius+.5,y-layout.hitRadius+.5,layout.hitRadius*2-1,layout.hitRadius*2-1);}
@@ -275,6 +278,7 @@ function draw(sky: Sky,t: number,flight: Flight | null,selected: number,burst: P
    const {x,y}=sky.duoPosition(phase,layout);
    const flutter=reduced?0:Math.sin(phase*5)*2;
    glow(c,x,y,53,'#e499b9',.23);
+   if(!sky.duoDiscovered)beacon(c,x,y,phase*2,reduced);
    moth(c,6,x-33,y+flutter,phase,.89);
    if(!clymene){clymene=document.createElement('canvas');clymene.width=CLYMENE_WIDTH;clymene.height=CLYMENE_HEIGHT;paintClymene(clymene);}
    c.save();c.imageSmoothingEnabled=false;c.drawImage(clymene,Math.round(x+12),Math.round(y-23-flutter),45,49);c.restore();

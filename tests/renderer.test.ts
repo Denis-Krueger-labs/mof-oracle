@@ -120,3 +120,14 @@ it('draws the Clymene cross pattern and pairs the bonus sprites in both layouts'
     expect(hash(cv)).not.toBe(before);
   }
 });
+
+it('haloes only the visitors that are not in the journal yet',()=>{
+  const around=(found:number[])=>{
+    const cv=createCanvas(360,480),sky=new Sky({found},()=>0);
+    createWorldRenderer(browserCanvas(cv),true).draw(sky,0,null,0,[]);
+    const p=sky.position(sky.active()[0],0);
+    return cv.getContext('2d').getImageData(Math.round(p.x)-32,Math.round(p.y)-6,8,12).data.reduce((sum,v,i)=>i%4===3?sum:sum+v,0);
+  };
+  const first=new Sky({},()=>0).active()[0];
+  expect(around([])).toBeGreaterThan(around([first]));
+});
