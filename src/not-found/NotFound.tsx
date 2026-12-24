@@ -1,6 +1,8 @@
 import { useEffect,useRef,useState,type FormEvent,type KeyboardEvent } from 'react';
 import { paintPortrait,PORTRAIT_WIDTH,PORTRAIT_HEIGHT } from '../game/renderer';
 import { HACKER_WIDTH,HACKER_HEIGHT,paintHackerPortrait } from '../game/death-portrait';
+import { paintScenery,paintStars,skyStars } from './pixel-sky';
+import { DIGITS_WIDTH,DIGITS_HEIGHT,FOURS,MISSING_ZERO } from './pixel-digits';
 import { initialTerminal, runTerminal, normalizeHomePath } from './terminal';
 
 function Portrait({id,caption,detailed=false}:{id:number;caption:string;detailed?:boolean}){
@@ -10,7 +12,36 @@ function Portrait({id,caption,detailed=false}:{id:number;caption:string;detailed
   },[id,detailed]);
   return <figure className={detailed?"specimen hacker-specimen":"specimen"}><canvas ref={ref} width={detailed?HACKER_WIDTH:PORTRAIT_WIDTH} height={detailed?HACKER_HEIGHT:PORTRAIT_HEIGHT} aria-hidden="true"/><figcaption>{caption}</figcaption></figure>;
 }
-const stars=Array.from({length:110},(_,i)=>({left:((i*73+17)%997)/10,top:((i*i*31+41)%983)/10,delay:(i%11)*-.7,size:i%13===0?2:1}));
+// One art pixel covers this many CSS pixels.
+const pixelSize=(width:number)=>width<700?2:3;
+function PixelSky(){
+  const ref=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>{
+    const canvas=ref.current,page=canvas?.parentElement;
+    const still=document.createElement('canvas');
+    let ctx:CanvasRenderingContext2D|null=null,back:CanvasRenderingContext2D|null=null;
+    try{ctx=canvas?.getContext('2d')??null;back=still.getContext('2d');}catch{/* decorative fallback */}
+    if(!canvas||!page||!ctx||!back)return;
+    const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let stars=skyStars(1,1),size='';
+    const twinkle=()=>{ctx.drawImage(still,0,0);paintStars(ctx,stars,reduced?0:performance.now()/1000);};
+    const fit=()=>{
+      const scale=pixelSize(window.innerWidth),width=Math.ceil(page.clientWidth/scale),height=Math.ceil(page.clientHeight/scale);
+      if(!width||!height||size===width+'x'+height)return;
+      size=width+'x'+height;
+      canvas.width=still.width=width;canvas.height=still.height=height;
+      canvas.style.width=width*scale+'px';canvas.style.height=height*scale+'px';
+      paintScenery(back,width,height,window.innerHeight/scale);stars=skyStars(width,height);twinkle();
+    };
+    fit();
+    const observer=typeof ResizeObserver==='function'?new ResizeObserver(fit):null;observer?.observe(page);
+    window.addEventListener('resize',fit);
+    const timer=reduced?0:window.setInterval(twinkle,250);
+    return()=>{observer?.disconnect();window.removeEventListener('resize',fit);window.clearInterval(timer);};
+  },[]);
+  return <canvas ref={ref} className="void-sky" aria-hidden="true"/>;
+}
+const PixelStar=()=><svg viewBox="0 0 9 9" width="18" height="18" shapeRendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 0h1v3h1v1h3v1H6v1H5v3H4V6H3V5H0V4h3V3h1z"/></svg>;
 
 export default function NotFound({home='/' }:{home?:string}){
   const [open,setOpen]=useState(false);
@@ -57,18 +88,14 @@ export default function NotFound({home='/' }:{home?:string}){
   }
   function closeTerminal(){setOpen(false);easterRef.current?.focus();}
   return <div className="void-page">
-    <div className="void-stars" aria-hidden="true">{stars.map((s,i)=><i key={i} style={{left:s.left+'%',top:s.top+'%',animationDelay:s.delay+'s',width:s.size,height:s.size}}/>)}</div>
-    <div className="void-moon" aria-hidden="true"/>
-    <svg className="void-horizon" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 180 L70 129 139 162 226 76 317 146 417 113 508 166 601 91 690 150 796 101 913 157 1018 66 1120 135 1200 98 V260 H0Z" fill="#30203c"/>
-      <path d="M0 215 L94 183 180 201 276 158 370 196 470 173 554 213 657 165 766 193 860 174 965 208 1084 155 1200 194 V260 H0Z" fill="#1e152b"/>
-      <path d="M0 240 L105 213 219 235 337 204 462 232 580 219 705 239 842 208 990 234 1100 210 1200 230 V260 H0Z" fill="#110d1f"/>
-    </svg>
+    <PixelSky/>
     <header className="void-brand"><a href={normalizeHomePath(home)} aria-label="MOF Oracle home">MOF ORACLE <span>/ 418</span></a><span>STATUS: LAMP NOT FOUND</span></header>
     <main className="void-main">
       {!open?<section className="lost-card">
         <p className="void-eyebrow">TRANSMISSION INTERRUPTED · ERR_NOT_LAMP</p>
-        <div className="status-404" aria-label="404"><span>4</span><span className="missing-zero">0</span><span>4</span></div>
+        <div className="status-404" role="img" aria-label="404"><svg viewBox={`0 0 ${DIGITS_WIDTH} ${DIGITS_HEIGHT}`} shapeRendering="crispEdges" aria-hidden="true">
+          <path className="digit-shadow" d={FOURS} transform="translate(1 1)"/><path className="digit" d={FOURS}/><path className="missing-zero" d={MISSING_ZERO}/>
+        </svg></div>
         <Portrait id={9} caption="One (1) extremely confused mof."/>
         <h1>The lamp you seek has gone dark.</h1>
         <p>Perhaps it was never here. Perhaps a very small moth took a wrong turn.</p>
@@ -86,6 +113,6 @@ export default function NotFound({home='/' }:{home?:string}){
         {terminal.unlocked&&<div className="unlock"><Portrait id={15} detailed caption="M0F-404 · Acherontia atropos"/><div><p className="void-eyebrow">SECRET VISITOR DISCOVERED</p><h2>Ethical hacker mof</h2><p className="hacker-title">Professional honey auditor · Certified Fingerless Professional</p><p>Would have done a penetration test. Unfortunately, she has no fingers.</p><p className="hacker-bio">Her real-life counterpart enters beehives using chemical camouflage. <a href="https://doi.org/10.1007/BF01136209" target="_blank" rel="noopener noreferrer">Biological authentication bypass ↗</a></p><p className="flag-line">MOF&#123;NO_FINGERS_NO_DRAMA&#125;</p><p className="void-caption">A hidden companion, not part of the 40-species collection.</p></div></div>}
       </section>}
     </main>
-    <footer className="void-footer"><span>export LAMP=friend</span><span>404 · everything is under control (probably)</span><button ref={easterRef} className={'hidden-star'+(open?' revealed':'')} aria-label="Investigate a suspicious blinking star" title="What's that blinking star?" onClick={()=>setOpen(v=>!v)}>✦</button></footer>
+    <footer className="void-footer"><span>export LAMP=friend</span><span>404 · everything is under control (probably)</span><button ref={easterRef} className={'hidden-star'+(open?' revealed':'')} aria-label="Investigate a suspicious blinking star" title="What's that blinking star?" onClick={()=>setOpen(v=>!v)}><PixelStar/></button></footer>
   </div>;
 }

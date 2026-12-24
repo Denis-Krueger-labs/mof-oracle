@@ -4,6 +4,8 @@ import { cleanup,fireEvent,render,screen } from '@testing-library/react';
 import NotFound from '../src/not-found/NotFound';
 vi.mock('../src/game/renderer',()=>({paintPortrait:()=>{},PORTRAIT_WIDTH:144,PORTRAIT_HEIGHT:116}));
 vi.mock('../src/game/death-portrait',async(importOriginal)=>({...await importOriginal<typeof import('../src/game/death-portrait')>(),paintHackerPortrait:vi.fn()}));
+// jsdom has no canvas; the pixel backdrop is decorative and skips itself.
+HTMLCanvasElement.prototype.getContext=(()=>null) as typeof HTMLCanvasElement.prototype.getContext;
 afterEach(()=>cleanup());
 
 describe('lost moth 404',()=>{

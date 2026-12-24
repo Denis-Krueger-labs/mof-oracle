@@ -61,3 +61,15 @@ h1{font-size:clamp(24px,4vw,36px);font-weight:normal;line-height:1.13;color:#ffd
 .hacker-bio{color:#c6a9dc;font-size:.76rem;line-height:1.55}
 .hacker-bio a{color:#f4dfb5}
 @media(max-width:600px){.unlock{grid-template-columns:1fr;text-align:center;gap:5px;padding:12px}.unlock .hacker-specimen canvas{width:192px;height:150px}.unlock .hacker-specimen{justify-self:center}}
+
+/* Pixel pass: stepped edges and hard shadows, no soft blur. */
+.void-sky{position:absolute;left:0;top:0;z-index:-1;image-rendering:pixelated;pointer-events:none}
+.status-404{display:block;margin:0 auto 14px;width:min(78%,clamp(220px,28vw,330px));font-size:0;text-shadow:none}
+.status-404 svg{display:block;width:100%;height:auto}.status-404 .digit{fill:#f5e4d1}.status-404 .digit-shadow{fill:#7a5145}.status-404 .missing-zero{fill:#a98cc4;color:inherit;-webkit-text-stroke:0}
+h1{text-shadow:3px 3px 0 #0e0a19}
+.specimen canvas,.unlock .hacker-specimen canvas{filter:drop-shadow(3px 3px 0 #0e0a1999)}
+.return-link{margin:4px;border:0;box-shadow:0 -4px 0 #1c1120,0 4px 0 #1c1120,-4px 0 0 #1c1120,4px 0 0 #1c1120,inset 4px 4px 0 #ffe5ba,inset -4px -4px 0 #b98b52}
+.return-link:active{box-shadow:0 -4px 0 #1c1120,0 4px 0 #1c1120,-4px 0 0 #1c1120,4px 0 0 #1c1120,inset 4px 4px 0 #b98b52}
+.terminal-card{width:min(100% - 8px,850px);border:0;margin:4px;box-shadow:0 -4px 0 #7a57a8,0 4px 0 #3b2b4d,-4px 0 0 #7a57a8,4px 0 0 #3b2b4d,8px 8px 0 #07040d}
+.term-pre{text-shadow:none}.term-dots .close-terminal::before,.term-dots .close-terminal:hover::before,.term-dots .close-terminal:focus-visible::before{box-shadow:none}
+.hidden-star{display:grid;place-items:center;text-shadow:none}
