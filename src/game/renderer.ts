@@ -17,7 +17,7 @@ function rng(seed: number){return()=>{seed=(seed*1664525+1013904223)>>>0;return 
 function rect(ctx: Ctx,x: number,y: number,w: number,h: number,col: string){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));}
 function glow(ctx: Ctx,x: number,y: number,r: number,col: string,a: number){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'#00000000');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.globalAlpha=1;}
 // Visitors missing from the journal breathe slowly (about 3s); steady with reduced motion.
-function beacon(ctx: Ctx,x: number,y: number,beat: number,reduced: boolean){const pulse=reduced?.6:.5+.5*Math.sin(beat);glow(ctx,x,y,34+pulse*14,'#fff1c8',.18+pulse*.48);}
+function beacon(ctx: Ctx,x: number,y: number,beat: number,reduced: boolean,fade=1){const pulse=reduced?.6:.5+.5*Math.sin(beat);glow(ctx,x,y,34+pulse*14,'#fff1c8',(.18+pulse*.48)*fade);}
 function poly(ctx: Ctx,points: Point[],color: string){ctx.fillStyle=color;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();}
 function star(ctx: Ctx,x: number,y: number,col: string,scale=1){rect(ctx,x,y-3*scale,scale,7*scale,col);rect(ctx,x-3*scale,y,7*scale,scale,col);rect(ctx,x-scale,y-scale,3*scale,3*scale,col);}
 
@@ -266,30 +266,36 @@ function draw(sky: Sky,t: number,flight: Flight | null,selected: number,burst: P
  for(const [a,d] of edges){const A=constellationPoint(a,layout),D=constellationPoint(d,layout),lit=sky.found.has(ORDER[a])&&sky.found.has(ORDER[d]);c.beginPath();c.moveTo(...A);c.lineTo(...D);c.strokeStyle=lit?'#f2cfa087':'#9d79c32d';c.lineWidth=lit?1:.6;c.stroke();}
  POSITIONS.forEach((_,i)=>{const [x,y]=constellationPoint(i,layout);const lit=sky.found.has(ORDER[i]);if(lit){glow(c,x,y,12,'#ffd991',.28);star(c,x,y,'#ffe4b2',1);rect(c,x,y,1,1,'#fff9e4');}else{rect(c,x,y,2,2,'#947ca3');}});
  c.font=(wide?'11px':'9px')+' monospace';c.textAlign='center';c.fillStyle='#b49ac7';c.fillText(sky.finished()?'✧ THE MOTH CONSTELLATION ✧':'· THE MOTH CONSTELLATION ·',center,177);
- const active=sky.active();active.forEach((id,index)=>{if(flight?.id===id)return;const p=sky.position(id,phase,layout),x=Math.round(p.x),y=Math.round(p.y),tier=tierOf(id);
- glow(c,x,y,37,tier.color,tier.name==='Legendary'?.68:tier.name==='Ultra rare'?.47:tier.name==='Rare'?.34:.17);
- if(!sky.found.has(id))beacon(c,x,y,phase*2+id,reduced);
+ for(const visitor of sky.visitors()){
+ const id=visitor.id;if(flight?.id===id)continue;
+ // Arriving and departing moths are smaller and fainter, as if further away.
+ const fade=visitor.presence,p=sky.position(id,layout,reduced),x=Math.round(p.x),y=Math.round(p.y),tier=tierOf(id);
+ glow(c,x,y,37,tier.color,(tier.name==='Legendary'?.68:tier.name==='Ultra rare'?.47:tier.name==='Rare'?.34:.17)*fade);
+ if(!sky.found.has(id))beacon(c,x,y,phase*2+id,reduced,fade);
+ c.globalAlpha=fade;
  for(let i=0;i<3;i++){const a=phase*.8+i*2.1+id;rect(c,x+Math.cos(a)*23,y+Math.sin(a)*19,1,1,palettes[id-1][3]);}
- moth(c,id,x,y,phase,(['atlas','witch','comet'].includes(SPECIES[id-1].shape)?1.05:1.2)*(wide?1.18:1));
- if(document.activeElement===canvas&&selected===index){c.strokeStyle='#e7c7a466';c.strokeRect(x-layout.hitRadius+.5,y-layout.hitRadius+.5,layout.hitRadius*2-1,layout.hitRadius*2-1);}
- c.font=(wide?'11px':'9px')+' monospace';c.fillStyle=tier.color;c.fillText(String(index+1)+' · '+tier.name.toUpperCase(),x,y+(id===33?50:34));
- });
+ moth(c,id,x,y,phase,(['atlas','witch','comet'].includes(SPECIES[id-1].shape)?1.05:1.2)*(wide?1.18:1)*(.65+.35*fade)*(1+visitor.near*.35));
+ c.globalAlpha=fade;
+ if(document.activeElement===canvas&&selected===visitor.slot){c.strokeStyle='#e7c7a466';c.strokeRect(x-layout.hitRadius+.5,y-layout.hitRadius+.5,layout.hitRadius*2-1,layout.hitRadius*2-1);}
+  c.globalAlpha=1;
+ }
  if(sky.duoAvailable){
    const {x,y}=sky.duoPosition(phase,layout);
    const flutter=reduced?0:Math.sin(phase*5)*2;
-   glow(c,x,y,53,'#e499b9',.23);
-   if(!sky.duoDiscovered)beacon(c,x,y,phase*2,reduced);
+   const arrived=reduced?1:Math.min(1,.35+(sky.duo?.age??0)/2.5);
+   glow(c,x,y,53,'#e499b9',.23*arrived);
+   if(!sky.duoDiscovered)beacon(c,x,y,phase*2,reduced,arrived);
+   c.globalAlpha=arrived;
    moth(c,6,x-33,y+flutter,phase,.89);
    if(!clymene){clymene=document.createElement('canvas');clymene.width=CLYMENE_WIDTH;clymene.height=CLYMENE_HEIGHT;paintClymene(clymene);}
    c.save();c.imageSmoothingEnabled=false;c.drawImage(clymene,Math.round(x+12),Math.round(y-23-flutter),45,49);c.restore();
    // A tiny 7x6 pixel heart, gently rising between the two visitors.
    const rows=['.##.##.','#######','#######','.#####.','..###..','...#...'];
    rows.forEach((row,j)=>[...row].forEach((v,i)=>{if(v==='#')rect(c,x-7+i*2,y-17+j*2-flutter,2,2,j<2?'#ffd4eb':'#f18ab6');}));
-   c.font='10px monospace';c.textAlign='center';c.fillStyle='#ffb7d8';c.fillText('6 · SECRET VISITOR',x,y+34);
+   c.globalAlpha=1;
  }
  if(flight){const q=Math.min(1,flight.elapsed/.42),ease=q*q*(3-2*q);const x=flight.x+(center-flight.x)*ease,y=flight.y+(245-flight.y)*ease;glow(c,x,y,65,palettes[flight.id-1][1],.3);moth(c,flight.id,x,y,phase,1.25+ease*1.3);}
  for(const p of burst){c.globalAlpha=Math.min(1,p.life);rect(c,p.x,p.y,2,2,'#ffdfaa');}c.globalAlpha=1;
- if(sky.visitFinished()){c.font='15px Georgia';c.fillStyle='#f3d9ac';c.fillText(sky.finished()?'All lamps are friends.':'Five moths, ten little wonders.',center,278);c.font='10px monospace';c.fillStyle='#cfb4e1';c.fillText('A NEW SKY AWAITS',center,298);}
 }
 
   return {draw};

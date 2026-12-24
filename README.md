@@ -2,7 +2,7 @@
 
 > export LAMP=friend
 
-A tiny pixel-art moth collecting game. Catch five visitors per sky, collect 40 real moth species and discover 80 sourced facts (one moth biology fact and one computing/security fact per species). The rarity tiers and original illustrations are purely a game mechanic, not conservation status or field-identification material.
+A tiny pixel-art moth collecting game. The whole page is the mothkeeper's cottage: up to five moths visit the window at a time, arriving and leaving on their own (see [docs/COTTAGE.md](docs/COTTAGE.md)). Collect 40 real moth species and discover 80 sourced facts (one moth biology fact and one computing/security fact per species). The rarity tiers and original illustrations are purely a game mechanic, not conservation status or field-identification material.
 
 ## Develop locally
 

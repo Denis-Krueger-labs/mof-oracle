@@ -1,5 +1,6 @@
 import { SPECIES } from '../data/species';
 import { PORTRAIT_LAYOUT, type Layout } from './layout';
+import { VISITS, between, createVisitor, flyVisitor, keepVisitor, visitorPosition, type Random, type Visitor } from './visitors';
 export { POSITIONS, type Point } from './layout';
 export type RarityName = 'Common' | 'Uncommon' | 'Rare' | 'Ultra rare' | 'Legendary';
 export interface Rarity { name: RarityName; weight: number; color: string; ids: number[] }
@@ -16,8 +17,6 @@ export function tierOf(id: number): Rarity {
   if (!tier) throw new RangeError('Unknown rarity for ' + id);
   return tier;
 }
-export const VISIT_SIZE = 5;
-export const DUO_CHANCE = .03;
 export interface SaveData { found: number[]; duo?: true; resets?: number }
 export const SAVE_KEY = 'mof-night-sky-v03';
 export function parseSave(value: unknown): SaveData {
@@ -33,31 +32,69 @@ export function loadSave(): SaveData {
 export function writeSave(save: SaveData): void {
   try {localStorage.setItem(SAVE_KEY, JSON.stringify(save));} catch {/* storage may be unavailable */}
 }
+/** Weighted tier first, then an equal pick inside it. Species in `exclude` are already outside. */
+export function pickSpecies(random: Random, exclude: ReadonlySet<number> = new Set()): number {
+  const available = RARITIES.filter(t => t.ids.some(id => !exclude.has(id)));
+  let roll = random() * available.reduce((sum,t) => sum + t.weight,0);
+  const tier = available.find(t => (roll -= t.weight) < 0) ?? available[available.length - 1];
+  const pool = tier.ids.filter(id=>!exclude.has(id));
+  return pool[Math.min(pool.length-1, Math.floor(random()*pool.length))];
+}
+const ROSY_MAPLE = 6;
+interface Perch { visitor: Visitor | null; wait: number }
 export class Sky {
   found: Set<number>;
-  draws: number[] = [];
-  caught = new Set<number>();
-  duoAvailable=false;
+  perches: Perch[] = [];
+  duo: {age: number; stay: number} | null = null;
+  duoCooldown = 0;
   duoDiscovered=false;
   resets=0;
-  constructor(save: unknown = {}, private readonly random: () => number = Math.random) {
+  constructor(save: unknown = {}, private readonly random: Random = Math.random) {
     const saved=parseSave(save);
     this.found = new Set(saved.found);this.duoDiscovered=saved.duo===true;this.resets=saved.resets??0;
-    this.newSky();
+    this.gather();
   }
-  newSky(): void {
-    this.draws = [];
-    this.caught = new Set();
-    for (let i=0; i<VISIT_SIZE; i++) {
-      const available = RARITIES.filter(t => t.ids.some(id => !this.draws.includes(id)));
-      let roll = this.random() * available.reduce((sum,t) => sum + t.weight,0);
-      const tier = available.find(t => (roll -= t.weight) < 0) ?? available[available.length - 1];
-      const pool = tier.ids.filter(id=>!this.draws.includes(id));
-      this.draws.push(pool[Math.min(pool.length-1, Math.floor(this.random()*pool.length))]);
+  /** A full window to begin with, each moth on its own clock. */
+  gather(): void {
+    this.perches = [];
+    for (let slot=0; slot<VISITS.maxVisitors; slot++) {
+      const id = pickSpecies(this.random, new Set(this.active()));
+      this.perches.push({visitor: createVisitor(this.random,id,slot,this.visitors(),'present'), wait: 0});
     }
-    // Independent bonus roll; never changes the five normal species draws.
-    this.duoAvailable=this.random()<DUO_CHANCE;
+    this.duo=null;this.duoCooldown=0;
+    if(this.random()<VISITS.duoOnLoad)this.inviteDuo();
   }
+  private inviteDuo(): void {
+    this.duo={age:0,stay:between(this.random,VISITS.duoStay)};
+    // A lone rosy maple slips off to join her date.
+    const alone=this.visitors().find(v=>v.id===ROSY_MAPLE);
+    if(alone)alone.stay=alone.age;
+  }
+  visitors(): Visitor[] { return this.perches.flatMap(p=>p.visitor?[p.visitor]:[]); }
+  visitor(id: number): Visitor | undefined { return this.visitors().find(v=>v.id===id); }
+  /** `still` is reduced motion: arrivals and departures happen without flight. */
+  update(dt: number, layout: Layout = PORTRAIT_LAYOUT, still = false): void {
+    const present=this.visitors();
+    for (const perch of this.perches) {
+      if (perch.visitor) {
+        if (!flyVisitor(perch.visitor,present,dt,this.random,layout,still)) {
+          perch.visitor=null;perch.wait=between(this.random,VISITS.replacementDelay);
+        }
+        continue;
+      }
+      perch.wait-=dt;
+      if (perch.wait>0) continue;
+      const exclude=new Set(this.active());if(this.duo)exclude.add(ROSY_MAPLE);
+      const slot=this.perches.indexOf(perch);
+      perch.visitor=createVisitor(this.random,pickSpecies(this.random,exclude),slot,this.visitors(),'arriving');
+      if(still)flyVisitor(perch.visitor,present,0,this.random,layout,true);
+      if(!this.duo&&this.duoCooldown<=0&&this.random()<VISITS.duoPerArrival)this.inviteDuo();
+    }
+    if(this.duo){this.duo.age+=dt;if(this.duo.age>=this.duo.stay)this.dismissDuo();}
+    else this.duoCooldown=Math.max(0,this.duoCooldown-dt);
+  }
+  private dismissDuo(): void {this.duo=null;this.duoCooldown=VISITS.duoCooldown;}
+  get duoAvailable(): boolean { return this.duo!==null; }
   duoPosition(t:number,layout:Layout=PORTRAIT_LAYOUT){
     return {x:layout.width/2+Math.sin(t*.7)*8,y:layout.height-65+Math.cos(t*.8)*4};
   }
@@ -65,25 +102,28 @@ export class Sky {
     const p=this.duoPosition(t,layout);
     return this.duoAvailable && Math.abs(x-p.x)<=58 && Math.abs(y-p.y)<=30;
   }
+  keepDuo(): void { if(this.duo)this.duo.stay=Math.max(this.duo.stay,this.duo.age+VISITS.targetGrace); }
   collectDuo():boolean{
     if(!this.duoAvailable)return false;
-    this.duoAvailable=false;this.duoDiscovered=true;return true;
+    this.duoDiscovered=true;this.dismissDuo();return true;
   }
-  active(): number[] { return this.draws.filter(id=>!this.caught.has(id)); }
-  position(id: number, t: number, layout:Layout=PORTRAIT_LAYOUT) {
-    const [x,y] = layout.anchors[this.draws.indexOf(id)] ?? [layout.width/2,240];
-    const phase = id * 1.73;
-    return {x:x+Math.sin(t*.55+phase)*18+Math.cos(t*.32+phase)*5,y:y+Math.cos(t*.65+phase)*13+Math.sin(t*.38+phase)*6};
+  /** Species outside right now, in perch order. */
+  active(): number[] { return this.visitors().map(v=>v.id); }
+  keep(id: number): void { const moth=this.visitor(id);if(moth)keepVisitor(moth); }
+  position(id: number, layout:Layout=PORTRAIT_LAYOUT, still=false) {
+    const moth=this.visitor(id);
+    return moth?visitorPosition(moth,layout,still):{x:layout.width/2,y:240};
   }
-  hit(x:number,y:number,t:number,layout:Layout=PORTRAIT_LAYOUT): number | null {
-    return this.active().map(id=>{const p=this.position(id,t,layout);return{id,d:Math.hypot(x-p.x,y-p.y)};}).filter(v=>v.d<=layout.hitRadius).sort((a,b)=>a.d-b.d)[0]?.id??null;
+  hit(x:number,y:number,layout:Layout=PORTRAIT_LAYOUT,still=false): number | null {
+    return this.visitors().filter(v=>v.presence>.35).map(v=>{const p=visitorPosition(v,layout,still);return{id:v.id,d:Math.hypot(x-p.x,y-p.y)/(1+v.near*.3)};}).filter(v=>v.d<=layout.hitRadius).sort((a,b)=>a.d-b.d)[0]?.id??null;
   }
   collect(id: number): boolean {
-    if (!this.active().includes(id)) return false;
-    this.caught.add(id);this.found.add(id);return true;
+    const perch=this.perches.find(p=>p.visitor?.id===id);
+    if (!perch) return false;
+    perch.visitor=null;perch.wait=between(this.random,VISITS.replacementDelay);
+    this.found.add(id);return true;
   }
   finished(): boolean { return this.found.size===SPECIES.length; }
-  visitFinished(): boolean { return this.caught.size===VISIT_SIZE; }
   // Another tab may have saved since this one loaded: merge its discoveries.
   // A newer reset wins over what this tab remembers, except what it just caught.
   absorb(value: unknown, fresh: SaveData = {found: []}): void {
@@ -94,5 +134,5 @@ export class Sky {
     this.duoDiscovered=this.duoDiscovered||saved.duo===true;
   }
   snapshot(): SaveData {return {found:[...this.found],...(this.duoDiscovered?{duo:true as const}:{}),...(this.resets?{resets:this.resets}:{})};}
-  reset(): void {this.found.clear();this.duoDiscovered=false;this.resets++;this.newSky();}
+  reset(): void {this.found.clear();this.duoDiscovered=false;this.resets++;this.gather();}
 }

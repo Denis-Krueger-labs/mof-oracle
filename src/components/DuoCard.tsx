@@ -8,7 +8,7 @@ export function DuoCard({fromJournal,onClose}:{fromJournal:boolean;onClose:()=>v
  const [mode,setMode]=useState<FactMode>('moth');
  useEffect(()=>{try{if(rosy.current)paintPortrait(rosy.current,6);if(goth.current)paintClymene(goth.current);}catch{/* text remains accessible */}},[]);
  return <>
- <p className="tag duo-gold">♡ SECRET ENCOUNTER · 3% PER SKY</p>
+ <p className="tag duo-gold">♡ A RARE SECRET ENCOUNTER</p>
  <h2 className="duo-heading">Opposites attract</h2>
  <div className="duo-portraits">
   <figure><canvas ref={rosy} width={PORTRAIT_WIDTH} height={PORTRAIT_HEIGHT} aria-hidden="true"/><figcaption>Rosy maple<br/><i>Dryocampa rubicunda</i></figcaption></figure>

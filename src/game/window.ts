@@ -54,8 +54,8 @@ function paintFrame(data: Uint8ClampedArray,width: number,layout: Layout){
 }
 
 const frames=new Map<Layout['kind'],Uint8ClampedArray>();
-/** open: 0 is shut, 1 is fully open. */
-export function paintWindow(canvas: HTMLCanvasElement,layout: Layout,open: number){
+/** For each casement, 0 is shut and 1 is fully open. They move independently. */
+export function paintWindow(canvas: HTMLCanvasElement,layout: Layout,left: number,right: number=left){
   const ctx=canvas.getContext('2d');if(!ctx)return;
   const {x:px,y:py}=windowPad(layout),W=layout.width,H=layout.height;
   const width=W+px*2,height=H+py*2,w=W/2,eye=w*13,cx=px+w,cy=py+H/2;
@@ -67,18 +67,18 @@ export function paintWindow(canvas: HTMLCanvasElement,layout: Layout,open: numbe
   const project=(a: number)=>(-w+w*Math.cos(a))*eye/(eye-w*Math.sin(a));
   let low=Math.PI/2,high=Math.PI*.6;
   for(let i=0;i<24;i++){const mid=(low+high)/2;if(project(mid)<-(w+px-3))high=mid;else low=mid;}
-  const angle=low*open,C=Math.cos(angle),S=Math.sin(angle);
-  const free=cx+project(angle),hinge=px;
-  const from=Math.floor(Math.min(free,hinge)),to=Math.ceil(Math.max(free,hinge));
-  for(const right of [false,true]){
-    const put=(x: number,y: number,c: RGBA)=>blend(data,width,right?width-1-x:x,y,c);
+  for(const mirrored of [false,true]){
+    const open=mirrored?right:left,angle=low*open,C=Math.cos(angle),S=Math.sin(angle);
+    const free=cx+project(angle),hinge=px;
+    const from=Math.floor(Math.min(free,hinge)),to=Math.ceil(Math.max(free,hinge));
+    const put=(x: number,y: number,c: RGBA)=>blend(data,width,mirrored?width-1-x:x,y,c);
     for(let x=from;x<to;x++){
       const q=x+.5-cx,u=eye*(q+w)/(C*eye+q*S);
       if(!(u>=0&&u<w))continue;
       const scale=eye/(eye-u*S),first=Math.floor(cy-H/2*scale),last=Math.ceil(cy+H/2*scale);
       for(let y=first;y<last;y++){
         const v=Math.floor((y+.5-cy)/scale+H/2);
-        if(v>=0&&v<H)put(x,y,paneColor(Math.floor(u),v,w,H,right));
+        if(v>=0&&v<H)put(x,y,paneColor(Math.floor(u),v,w,H,mirrored));
       }
     }
     // The casement's thickness, so it never vanishes when seen edge-on.

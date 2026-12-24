@@ -13,12 +13,12 @@ describe('responsive night sky',()=>{
     const sky=new Sky({},()=>0);
     for(const layout of [PORTRAIT_LAYOUT,LANDSCAPE_LAYOUT]){
       for(const id of sky.active()){
-        const p=sky.position(id,4,layout);
+        const p=sky.position(id,layout);
         expect(p.x).toBeGreaterThan(30);expect(p.x).toBeLessThan(layout.width-30);
-        expect(sky.hit(p.x,p.y,4,layout)).toBe(id);
+        expect(sky.hit(p.x,p.y,layout)).toBe(id);
       }
     }
-    const xs=sky.active().map(id=>sky.position(id,4,LANDSCAPE_LAYOUT).x);
+    const xs=sky.active().map(id=>sky.position(id,LANDSCAPE_LAYOUT).x);
     expect(Math.max(...xs)-Math.min(...xs)).toBeGreaterThan(620);
   });
   it('preserves the shape of the constellation when centered in the panorama',()=>{

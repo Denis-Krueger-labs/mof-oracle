@@ -19,6 +19,12 @@ it('covers the sky when shut and clears it, without clipping, when open',()=>{
     expect(shut(middle-40,row)).toBeLessThan(255);
     const wide=alpha(1);
     for(let x=pad.x+4;x<width-pad.x-4;x++)expect(wide(x,row)).toBe(0);
+    // One casement shut, the other open: they move on their own.
+    paintWindow(cv as unknown as HTMLCanvasElement,layout,0,1);
+    const half=cv.getContext('2d').getImageData(0,0,width,height).data;
+    expect(half[(row*width+middle-40)*4+3]).toBeGreaterThan(0);
+    expect(half[(row*width+middle+40)*4+3]).toBe(0);
+    paintWindow(cv as unknown as HTMLCanvasElement,layout,1);
     for(let y=0;y<height;y++){expect(wide(0,y)).toBe(0);expect(wide(width-1,y)).toBe(0);}
     for(let x=0;x<width;x++){expect(wide(x,0)).toBe(0);expect(wide(x,height-1)).toBe(0);}
     expect(wide(5,row)).toBe(255);

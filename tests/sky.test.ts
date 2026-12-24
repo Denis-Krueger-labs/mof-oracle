@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SPECIES } from '../src/data/species';
-import { Sky, ORDER, POSITIONS, RARITIES, tierOf, parseSave } from '../src/game/sky';
+import { Sky, ORDER, POSITIONS, RARITIES, tierOf, parseSave, pickSpecies } from '../src/game/sky';
 
 describe('moth catalogue', () => {
   it('has 40 real species with two distinct, sourced facts each', () => {
@@ -30,8 +30,10 @@ describe('moth catalogue', () => {
   });
 });
 
+function seeded(seed=418){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32;};}
+
 describe('weighted moth visits', () => {
-  it('always draws five unique moths, including at the most extreme rolls', () => {
+  it('always starts with five unique moths, including at the most extreme rolls', () => {
     for(const r of [0,.54,.84,.96,.99,.999999]){
       const sky=new Sky({},()=>r);
       expect(sky.active()).toHaveLength(5);
@@ -40,35 +42,28 @@ describe('weighted moth visits', () => {
     }
     expect(new Sky({},()=>.999999).active()[0]).toBe(33);
   });
-  it('reproduces the advertised first-pull probabilities', () => {
-    let seed=418;
-    const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32;};
+  it('reproduces the advertised odds for an arriving moth', () => {
+    const random=seeded();
     const counts=new Map<string,number>();
-    let legendVisits=0;
-    for(let i=0;i<20000;i++){
-      const sky=new Sky({},random), first=tierOf(sky.draws[0]).name;
-      counts.set(first,(counts.get(first)??0)+1);
-      expect(new Set(sky.draws).size).toBe(5);
-      if(sky.draws.includes(33))legendVisits++;
-    }
-    RARITIES.forEach(t=>expect(Math.abs((counts.get(t.name)??0)/200-t.weight)).toBeLessThan(1.0));
-    expect(Math.abs(legendVisits/200-(1-.998**5)*100)).toBeLessThan(.25);
+    for(let i=0;i<100000;i++){const name=tierOf(pickSpecies(random)).name;counts.set(name,(counts.get(name)??0)+1);}
+    RARITIES.forEach(t=>expect(Math.abs((counts.get(t.name)??0)/1000-t.weight)).toBeLessThan(.5));
+    expect(Math.abs((counts.get('Legendary')??0)/1000-.2)).toBeLessThan(.05);
   });
-  it('moves moths and only awards each once in a visit', () => {
+  it('normalises the remaining weights when a whole tier is already outside', () => {
+    expect(pickSpecies(()=>.999999,new Set([33]))).not.toBe(33);
+  });
+  it('moves moths and only awards each once per visit', () => {
     const sky=new Sky({},()=>0), id=sky.active()[0];
-    const p=sky.position(id,1);
-    expect(sky.position(id,12)).not.toEqual(p);
-    expect(sky.hit(p.x,p.y,1)).toBe(id);
-    expect(sky.hit(-999,-999,1)).toBe(null);
+    const p=sky.position(id);
+    for(let i=0;i<200;i++)sky.update(.05);
+    expect(sky.position(id)).not.toEqual(p);
+    const now=sky.position(id);
+    expect(sky.hit(now.x,now.y)).not.toBeNull();
+    expect(sky.hit(-999,-999)).toBe(null);
     expect(sky.collect(id)).toBe(true);
     expect(sky.collect(id)).toBe(false);
     expect(sky.found.size).toBe(1);
     expect(sky.active()).toHaveLength(4);
-    for(const other of sky.active()) expect(sky.collect(other)).toBe(true);
-    expect(sky.visitFinished()).toBe(true);
-    sky.newSky();expect(sky.active()).toHaveLength(5);
-    expect(sky.found.size).toBe(5);
-    expect(sky.collect(id)).toBe(true);expect(sky.found.size).toBe(5);
   });
   it('validates old browser saves and resets without throwing', () => {
     expect(parseSave(null)).toEqual({found:[]});
@@ -76,30 +71,6 @@ describe('weighted moth visits', () => {
     const sky=new Sky({found:ORDER});expect(sky.finished()).toBe(true);
     expect(sky.snapshot().found).toHaveLength(40);
     sky.reset();expect(sky.found.size).toBe(0);expect(sky.active()).toHaveLength(5);
-  });
-});
-
-describe('secret midnight date',()=>{
-  it('uses a separate 3% visit roll after the five ordinary draws',()=>{
-    for(const [roll,expected] of [[.02999,true],[.03,false],[.99999,false]] as const){
-      let calls=0;
-      const game=new Sky({},()=>++calls===11?roll:.5);
-      expect(game.duoAvailable).toBe(expected);
-      expect(game.draws).toEqual(new Sky({},()=>.5).draws);
-      expect(game.active()).toHaveLength(5);
-    }
-  });
-  it('unlocks only once per sky, persists separately and keeps regular stars untouched',()=>{
-    const game=new Sky({found:[6]},()=>0);
-    expect(game.duoAvailable).toBe(true);
-    expect(game.collectDuo()).toBe(true);
-    expect(game.collectDuo()).toBe(false);
-    expect(game.snapshot()).toEqual({found:[6],duo:true});
-    expect(game.active()).toHaveLength(5);
-    expect(new Sky(game.snapshot(),()=>.5).duoDiscovered).toBe(true);
-    game.newSky();expect(game.duoAvailable).toBe(true);
-    game.reset();expect(game.duoDiscovered).toBe(false);
-    expect(parseSave({found:[6],duo:'true'})).toEqual({found:[6]});
   });
 });
 

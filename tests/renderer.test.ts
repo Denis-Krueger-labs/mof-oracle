@@ -32,9 +32,10 @@ describe('actual pixel renderer',()=>{
     const game=new Sky({},()=>.999999);
     renderer.draw(game,0,null,0,[]);
     const initial=hash(canvas);
+    for(let i=0;i<40;i++)game.update(.05);
     renderer.draw(game,1,null,0,[]);
     expect(hash(canvas)).not.toBe(initial);
-    const pos=game.position(33,1);
+    const pos=game.position(33);
     renderer.draw(game,1,{id:33,...pos,elapsed:.2},0,[]);
     const inFlight=hash(canvas);
     game.collect(33);
@@ -51,8 +52,8 @@ it('renders a genuine panoramic sky and catches a moth at its desktop position',
   renderer.draw(game,1,null,0,[]);
   const initial=hash(canvas);
   const id=game.active()[0];
-  const p=game.position(id,1,LANDSCAPE_LAYOUT);
-  expect(game.hit(p.x,p.y,1,LANDSCAPE_LAYOUT)).toBe(id);
+  const p=game.position(id,LANDSCAPE_LAYOUT);
+  expect(game.hit(p.x,p.y,LANDSCAPE_LAYOUT)).toBe(id);
   expect(game.collect(id)).toBe(true);
   renderer.draw(game,1,null,0,[]);
   expect(hash(canvas)).not.toBe(initial);
@@ -125,9 +126,18 @@ it('haloes only the visitors that are not in the journal yet',()=>{
   const around=(found:number[])=>{
     const cv=createCanvas(360,480),sky=new Sky({found},()=>0);
     createWorldRenderer(browserCanvas(cv),true).draw(sky,0,null,0,[]);
-    const p=sky.position(sky.active()[0],0);
+    const p=sky.position(sky.active()[0],undefined,true);
     return cv.getContext('2d').getImageData(Math.round(p.x)-32,Math.round(p.y)-6,8,12).data.reduce((sum,v,i)=>i%4===3?sum:sum+v,0);
   };
   const first=new Sky({},()=>0).active()[0];
   expect(around([])).toBeGreaterThan(around([first]));
+});
+
+it('keeps the sky free of perch numbers and rarity labels',()=>{
+  const canvas=createCanvas(360,480);
+  const ctx=canvas.getContext('2d');
+  const written=vi.spyOn(ctx,'fillText');
+  const game=new Sky({},()=>.999999);
+  createWorldRenderer(browserCanvas(canvas),false).draw(game,1,null,0,[]);
+  expect(written.mock.calls.map(call=>call[0])).toEqual(['· THE MOTH CONSTELLATION ·']);
 });
